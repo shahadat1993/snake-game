@@ -1,0 +1,368 @@
+/* style.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+:root {
+  /* Updated Colors for a classic game look */
+  --bg-primary-color: #1a202c; /* Dark Blue-Gray */
+  --bg-fill-color: #48bb78; /* Green for Snake Body */
+  --bg-food-color: #f56565; /* Red for Food */
+  --bg-head-color: #38a169; /* Slightly darker green for Snake Head */
+
+  /* Text Color */
+  --text-primary-color: #e2e8f0; /* Light Gray */
+  --text-score-color: #f6ad55; /* Orange for Score */
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+
+  /* Border Colors */
+  --border-primary-color: #2d3748; /* Darker border for grid */
+
+  /* Border Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+
+html {
+  background-color: var(--bg-primary-color);
+  color: var(--text-primary-color);
+  font-family: 'Press Start 2P', cursive, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  /* Use a pixel-art-style font if possible, or fall back to system fonts */
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-md);
+}
+
+section {
+  max-width: 600px;
+  width: 100%;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background-color: #2d3748; /* Section background */
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--bg-fill-color);
+  color: var(--bg-primary-color);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background-color: var(--bg-head-color);
+  color: var(--text-primary-color);
+  transform: scale(1.05);
+}
+
+/* --- Info Section --- */
+section .infos {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 10px; /* Smaller font for retro look */
+}
+
+.info {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-primary-color);
+  border-radius: var(--border-radius-sm);
+  background-color: #1a202c;
+}
+
+.info h3 span {
+  color: var(--text-score-color);
+}
+
+/* --- Game Board --- */
+.board {
+  aspect-ratio: 1 / 1; /* Keep the board square */
+  width: 100%;
+  border: 4px solid var(--bg-head-color);
+  background-color: #222c3e; /* Darker board background */
+  display: grid;
+  /* grid-template-columns and grid-template-rows will be set by JS dynamically */
+}
+
+.block {
+  /* No default border or radius, blocks will be simple squares */
+  border: 1px solid var(--border-primary-color); /* Light grid lines */
+}
+
+/* --- Game Board (style.css) --- */
+
+.fill {
+  background-color: var(--bg-fill-color); /* Snake Body */
+  border-radius: 0;
+}
+
+.head {
+  background-color: var(--bg-head-color); /* Snake Head */
+  border-radius: 0;
+  position: relative;
+  /* head কে উজ্জ্বল করতে সামান্য বক্স শ্যাডো যোগ করা হলো */
+  box-shadow: 0 0 8px rgba(56, 161, 105, 0.8);
+}
+
+/* সাপের মুখ বা দিক নির্দেশক যোগ করা */
+.head::before {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background-color: #ffffff; /* মুখের রং সাদা/হালকা */
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%); /* ত্রিভুজাকার আকৃতি */
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+}
+
+/* দিক অনুযায়ী মাথা ঘুরানো (Rotation) */
+.head.up::before { transform: translate(-50%, -50%) rotate(0deg); }
+.head.down::before { transform: translate(-50%, -50%) rotate(180deg); }
+.head.left::before { transform: translate(-50%, -50%) rotate(-90deg); }
+.head.right::before { transform: translate(-50%, -50%) rotate(90deg); }
+
+
+.food {
+  background-color: var(--bg-food-color);
+  border-radius: 50%; /* Food is round */
+  box-shadow: 0 0 5px var(--bg-food-color);
+}
+
+/* --- Modal --- */
+.modal {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.start-game,
+.game-over {
+  width: 90%;
+  max-width: 400px;
+  height: auto;
+  padding: var(--space-lg) var(--space-xl);
+  background-color: #2d3748;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.start-game h2 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.start-game h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-score-color);
+}
+
+.game-over h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--bg-food-color);
+}
+
+.game-over h3 {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-primary-color);
+  margin-top: -6px;
+}
+
+
+
+/* লেভেল বাটনগুলির স্টাইল */
+/* লেভেল বাটনগুলির স্টাইল (style.css এর মাঝের দিকে) */
+.levels {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    justify-content: center; /* মোডালের মাঝখানে রাখতে */
+}
+
+.level-btn {
+    /* **পরিবর্তন:** প্যাডিং ও ফন্ট সাইজ কমানো যাতে বাটনগুলো ছোট হয় */
+    padding: 8px 12px; /* প্যাডিং কমানো */
+    font-size: 10px; /* ফন্ট সাইজ কমানো */
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+    border: 2px solid var(--bg-fill-color);
+    transition: all 0.2s ease;
+}
+
+.level-btn.active,
+.level-btn:hover {
+    background-color: var(--bg-fill-color);
+    color: var(--bg-primary-color);
+    border-color: var(--bg-fill-color);
+    transform: scale(1.05);
+}
+
+.start-game h3,
+.game-over h3 {
+    /* এটি আগের h3 স্টাইলকে ওভাররাইড করছে, তাই এটি রাখুন */
+    margin-top: var(--space-md);
+    font-size: 14px;
+}
+
+.start-game .btn,
+.game-over .btn {
+  margin-top: 16px;
+}
+
+.game-over {
+  display: none;
+}
+
+/* --- Responsive adjustments --- */
+@media (max-width: 480px) {
+  section {
+    padding: var(--space-md);
+  }
+
+  section .infos {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .info {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* style.css (টাচ কন্ট্রোল এবং মোবাইল UI এর জন্য নতুন CSS) */
+
+/* Control Panel Base Style */
+.controls {
+    display: none; /* বাই ডিফল্ট লুকানো থাকবে, শুধুমাত্র মোবাইল স্ক্রিনে দেখা যাবে */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--space-md);
+    z-index: 5;
+    background-color: transparent; 
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.control-btn {
+    /* বাটন এর সাধারণ স্টাইল */
+    padding: var(--space-lg);
+    width: 80px; 
+    height: 80px; 
+    border-radius: var(--border-radius-md);
+    font-size: 24px;
+    font-weight: 900;
+    
+    /* ট্রান্সপারেন্ট লুক */
+    background-color: rgba(56, 161, 105, 0.6); /* কিছুটা স্বচ্ছ সবুজ */
+    color: var(--text-primary-color);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    user-select: none; /* টাচ করার সময় সিলেক্ট হওয়া আটকানো */
+}
+
+.control-btn:active {
+    /* টাচ করলে ফিডব্যাক */
+    background-color: rgba(56, 161, 105, 1.0); 
+    transform: scale(0.95);
+}
+
+/* শুধুমাত্র ছোট স্ক্রিনের জন্য কন্ট্রোল দেখান (মোবাইল) */
+@media (max-width: 650px) {
+    /* ছোট স্ক্রিনে মেন কনটেন্ট এর প্যাডিং কমানো */
+    main {
+        padding-bottom: 120px; /* কন্ট্রোলের জন্য জায়গা রাখা */
+    }
+    
+    .controls {
+        display: block; /* ছোট স্ক্রিনে কন্ট্রোল দেখানো */
+    }
+
+    /* বোর্ডের সাইজ যাতে স্ক্রিনে ভালোভাবে ফিট হয় */
+    section {
+        max-width: 95%; 
+    }
+
+    .info {
+        font-size: 8px; 
+    }
+}
+
+
+/* --- Responsive adjustments --- */
+@media (max-width: 480px) {
+  section {
+    padding: var(--space-md);
+  }
+
+  /* **পরিবর্তন:** মোবাইল স্ক্রিনেও ইনফোসকে রো-তে ফিক্স করা */
+  section .infos {
+    flex-direction: row; /* ডিফল্ট রো-তেই রাখলাম */
+    gap: var(--space-xs);
+    justify-content: space-around; /* ছোট স্ক্রিনে আরও ভালো ডিস্ট্রিবিউশন */
+  }
+
+  .info {
+    width: 30%; /* প্রতিটি ইনফো আইটেমকে একটি নির্দিষ্ট প্রস্থ দিলাম */
+    text-align: center;
+    font-size: 8px; /* ছোট স্ক্রিনের জন্য ফন্ট সাইজ আরও কমানো */
+    padding: var(--space-xs);
+  }
+}
